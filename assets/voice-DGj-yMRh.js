@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,P as n,a as r,j as i,o as a}from"./blocks-oslxoYOI.js";function o(e){let n={h1:`h1`,h2:`h2`,li:`li`,p:`p`,table:`table`,tbody:`tbody`,td:`td`,th:`th`,thead:`thead`,tr:`tr`,ul:`ul`,...t(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(r,{title:`Brand voice`}),`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,P as n,a as r,j as i,o as a}from"./blocks-C0gCXF5S.js";function o(e){let n={h1:`h1`,h2:`h2`,li:`li`,p:`p`,table:`table`,tbody:`tbody`,td:`td`,th:`th`,thead:`thead`,tr:`tr`,ul:`ul`,...t(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(r,{title:`Brand voice`}),`
 `,(0,c.jsx)(n.h1,{id:`brand-voice`,children:`Brand voice`}),`
 `,(0,c.jsxs)(n.ul,{children:[`
 `,(0,c.jsx)(n.li,{children:`Warm, not sentimental.`}),`

@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,P as n,a as r,j as i,o as a}from"./blocks-oslxoYOI.js";function o(e){let n={code:`code`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...t(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(r,{title:`Motion/Rules`}),`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,P as n,a as r,j as i,o as a}from"./blocks-C0gCXF5S.js";function o(e){let n={code:`code`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...t(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(r,{title:`Motion/Rules`}),`
 `,(0,c.jsx)(n.h1,{id:`motion`,children:`Motion`}),`
 `,(0,c.jsx)(n.p,{children:`Motion explains where something came from, or answers a press. It never asks for attention.`}),`
 `,(0,c.jsxs)(n.ul,{children:[`

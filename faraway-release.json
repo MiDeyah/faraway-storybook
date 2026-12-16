@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "tag": "design-system-v1.0.0",
+  "commit": "5dbe8261b851eac93d38a72e159cdc048387bbd0",
+  "state": "released",
+  "words": "release design-system-v1.0.0",
+  "repository": "https://github.com/MiDeyah/lgf-discovery-preview",
+  "storybook": "https://mideyah.github.io/faraway-storybook/",
+  "source": "https://github.com/MiDeyah/lgf-discovery-preview/tree/5dbe8261b851eac93d38a72e159cdc048387bbd0"
+}

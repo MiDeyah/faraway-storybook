@@ -1,4 +1,4 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,P as n,a as r,j as i,o as a}from"./blocks-oslxoYOI.js";function o(e){let n={h1:`h1`,h2:`h2`,li:`li`,ol:`ol`,p:`p`,strong:`strong`,ul:`ul`,...t(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(r,{title:`Experience principles`}),`
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,P as n,a as r,j as i,o as a}from"./blocks-C0gCXF5S.js";function o(e){let n={h1:`h1`,h2:`h2`,li:`li`,ol:`ol`,p:`p`,strong:`strong`,ul:`ul`,...t(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(r,{title:`Experience principles`}),`
 `,(0,c.jsx)(n.h1,{id:`experience-principles`,children:`Experience principles`}),`
 `,(0,c.jsxs)(n.p,{children:[(0,c.jsx)(n.strong,{children:`Start the adventure. Put the device down.`}),` The best part happens away from the screen.`]}),`
 `,(0,c.jsx)(n.h2,{id:`three-jobs-of-a-parent`,children:`Three jobs of a parent`}),`
