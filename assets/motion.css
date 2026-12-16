@@ -1,0 +1,43 @@
+/* Motion layer. Loaded after type-system.css; driven by assets/motion.js.
+   Only a pre-paint guard for the hero and hooks GSAP drives through custom properties, so the
+   layer composes with the page's own transforms, hover transitions and keyframes. */
+
+/* Pre-paint guard. The head script sets it only when motion will run and removes it after 2.5 s
+   regardless, so a failed script never leaves the hero hidden. */
+html.m-pending #hero .hero-copy > *,
+html.m-pending #hero .hero-art > *,
+html.m-pending-soft #hero > * { opacity: 0; }
+
+/* Headline lines: the split keeps the forced break the copy already has. */
+#hero h1 .m-line { display: block; }
+
+/* The sun marker under a headline's key phrase is uncovered from the left, like a crayon stroke:
+   in the hero's entrance, and once in each section after the phrase's line has arrived.
+   A clip, not a scale, so the marker keeps its own shape and rotation from the type styles.
+   --m-mark exists only while motion.js draws; without it the stroke is simply there. */
+#hero h1 em::after,
+#route-home > section h2 em::after { clip-path: inset(-10% calc((1 - var(--m-mark, 1)) * 105%) -10% -5%); }
+
+/* Bird, stamp and key already run keyframes on `transform`; these properties stack on top. */
+#hero .bird,
+#hero .hero-stamp,
+#hero .hero-key {
+  translate: 0 var(--m-y, 0px);
+  rotate: var(--m-r, 0deg);
+}
+
+/* Section headlines are split into words for their line-by-line reveal, and joined again
+   right after it. Inline-block so each word can travel; words never break inside anyway. */
+[data-reveal="title"] .m-w { display: inline-block; }
+
+/* Parallax layers (motion.js sets m-parallax only when motion runs): kept on their own
+   compositor layer so the drift never repaints the picture. */
+html.m-parallax #hero .hero-art,
+html.m-parallax #beyond .beyond-photo-inner { will-change: transform; }
+
+/* Print: a block that never reached its trigger must still print. */
+@media print {
+  #main [style*="opacity"] { opacity: 1 !important; }
+  #main [style*="transform"],
+  #main [style*="clip-path"] { transform: none !important; clip-path: none !important; }
+}

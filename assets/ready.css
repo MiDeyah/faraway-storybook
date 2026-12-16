@@ -1,0 +1,259 @@
+/* Refinement 02.3 — "Little moments. Big occasions." (#ready, merged with "Real family life").
+   Four moments from ready-to-use to personal: listen, play, explore and prepare, adapt and create.
+   Each is a small paper-cut doorway that echoes the hero's blue door. Story and game play in place
+   through the shared audio layer; the travel pack needs preparing; the birthday opens the scripted
+   assistant with its prepared birthday example. All type comes from type-system.css. */
+
+/* ---------- Hero: description and the quiet benefit line ---------- */
+
+.hero.hero-cover .lede { margin-bottom: 14px; }
+.hero-benefit {
+  margin: 0 0 clamp(30px, 4.2vh, 42px);
+  color: var(--ink);
+}
+
+/* ---------- Section head: left-aligned and stacked, then room before the moments ---------- */
+
+.ready-moments .ready-head {
+  display: block;
+  margin-bottom: clamp(36px, 4.6vw, 64px);
+}
+.ready-head h2 { max-width: none; }
+.ready-head p { max-width: 44ch; margin-top: clamp(12px, 1.2vw, 18px); }
+/* Calm, sentence-case label instead of the tracked, numbered eyebrow. */
+.ready-moments .ready-eyebrow {
+  margin-bottom: 14px;
+  color: var(--muted);
+}
+
+.moment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.6vw, 40px);
+}
+
+.moment {
+  --accent: var(--sun);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* ---------- The doorway ---------- */
+
+.moment-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+  overflow: hidden;
+  /* Oversized radii clamp to a true semicircle on any width. */
+  border-radius: var(--radius-doorway);
+  background: var(--mint);
+  isolation: isolate;
+}
+/* One situational illustration per doorway (4:5 art, 640px wide): it fills the arch and stays
+   anchored to the floor, so faces and hands sit in the middle band at every portal ratio
+   (1 : 1.02 on desktop, 1 : 1.12 from tablet down). The window colours are only seen while the art loads. */
+.moment-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 100%;
+  transform-origin: 50% 100%;
+  transition: transform .6s var(--ease-out);
+  pointer-events: none;
+  user-select: none;
+}
+.moment[data-kind=quiet] .moment-window { background: var(--blue); }
+.moment[data-kind=birthday] .moment-window { background: var(--sand); }
+
+/* The progress line (.moment-progress), the disc, the label and the time: ds/components.css. */
+
+/* ---------- Words and action ---------- */
+
+.moment-title {
+  margin-top: clamp(16px, 1.6vw, 22px);
+  text-wrap: balance;
+}
+.moment-copy {
+  margin-top: 6px;
+  color: var(--ink);
+}
+
+.moment-action {
+  --disc: 40px;
+  position: static;
+  margin-top: auto;
+  padding: 4px 16px 4px 4px;
+  margin-left: -4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--blue);
+  font: 600 16px/1.2 var(--font-text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s ease;
+}
+/* ---------- Card anatomy: recognition (doorway, headline), relevance (copy), action (footer) ----------
+   Refinement 02.4. The action footer reads like a small audio player: the cobalt disc, the action
+   with what it takes underneath, the length on the right (elapsed time while it plays). It is one
+   button or link; its stretched hit area covers the whole card. No box, border or badge. */
+.moment-foot {
+  --disc: 44px;
+  position: static;
+  margin-top: auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: var(--disc) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 56px;
+  padding: 16px 0 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.moment-foot::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-doorway); }
+.moment-foot:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; border-radius: 14px; }
+.moment-foot:active .moment-disc { transform: scale(.92); }
+.moment-foot-text { display: grid; gap: 1px; min-width: 0; }
+.moment-foot .moment-label { color: var(--blue); font-weight: var(--wght-ui); white-space: normal; }
+.moment-meta { color: var(--muted); }
+.moment-foot .moment-time { justify-self: end; padding-left: 0; border-left: 0; color: var(--muted); }
+/* Four columns: titles hold two lines, so copy starts on one line and footers end on one line. */
+@media (min-width: 1081px) {
+  .moment-title { min-height: 2.4em; }
+}
+
+/* The whole doorway answers the one action, so each moment is a single tab stop. */
+.moment-action::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-doorway); }
+.moment-action:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+/* Press feedback lives on the disc: a transform on the button would shrink its stretched hit area mid-press. */
+.moment-action:active .moment-disc { transform: scale(.92); }
+
+@media (hover: hover) {
+  .moment:hover .moment-disc { transform: scale(1.06); background: var(--action-hover); }
+  .moment:hover .moment-label { text-decoration-color: currentColor; }
+  .moment:hover .moment-art { transform: scale(1.03); }
+}
+
+/* A playing moment: a slow breath in its picture (disc, label and progress line: ds/components.css). */
+@media (prefers-reduced-motion: no-preference) {
+  .moment[data-state=playing] .moment-art { animation: moment-breathe 4s ease-in-out infinite; }
+}
+@keyframes moment-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+/* ---------- Breakpoints ---------- */
+
+/* Tablet: two by two, each moment a row with its doorway beside the words. */
+@media (max-width: 1080px) {
+  .moment-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; }
+  .moment {
+    display: grid;
+    grid-template-columns: clamp(112px, 17vw, 168px) minmax(0, 1fr);
+    /* The action gets its own full-width row, so its label never wraps beside the doorway. */
+    grid-template-areas:
+      "win title"
+      "win copy"
+      "action action";
+    grid-template-rows: auto 1fr auto;
+    column-gap: 20px;
+    align-items: start;
+  }
+  .moment-window { grid-area: win; aspect-ratio: 1 / 1.12; }
+  .moment-title { grid-area: title; margin-top: 6px; }
+  .moment-copy { grid-area: copy; }
+  .moment-foot { grid-area: action; padding-top: 14px; }
+  .moment-foot::after { border-radius: 999px 999px 0 0 / 999px 999px 0 0; }
+}
+
+@media (max-width: 900px) {
+  .ready-head { display: block; }
+  .ready-head p { margin-top: 12px; }
+}
+
+/* Phones: one column of compact rows, all four visible; nothing hides behind a swipe. */
+@media (max-width: 720px) {
+  .moment-list { grid-template-columns: 1fr; gap: 24px; }
+  .moment { grid-template-columns: clamp(96px, 29vw, 124px) minmax(0, 1fr); column-gap: 16px; }
+  .moment-title { margin-top: 4px; }
+  .moment-copy { margin-top: 4px; }
+  .moment-foot { --disc: 40px; column-gap: 12px; }
+  .moment-action { --disc: 36px; font-size: 15px; min-height: 44px; gap: 9px; padding-right: 10px; }
+  .moment-time { padding-left: 9px; }
+  /* Hero: keep Meet Faraway inside the first screen with the extra benefit line. */
+  .hero.hero-cover .lede { margin-bottom: 8px; }
+  .hero-benefit { margin-bottom: 20px; }
+}
+
+@media (max-width: 360px) {
+  .moment { grid-template-columns: 88px minmax(0, 1fr); column-gap: 14px; }
+  .moment-action { gap: 8px; padding-right: 6px; }
+  .moment-time { padding-left: 8px; }
+}
+
+/* ---------- Audio layer on narrow phones ----------
+   A story started from #ready adds "Open adventure" to the layer. Up to 420px that third action
+   crowded the row and wrapped, so there the track title itself becomes the link to the
+   adventure and the row keeps Ask Faraway on one line.
+   Wider layouts keep the "Open adventure" text button unchanged. */
+.layer-title-link { display: none; }
+@media (max-width: 420px) {
+  .layer-meta { position: relative; }
+  #bar-open { display: none; }
+  .layer-meta:has(#bar-open-title:not([hidden])) #bar-title { display: none; }
+  .layer-title-link:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: 600 16px/1.25 var(--font-text);
+    text-align: left;
+    cursor: pointer;
+  }
+  /* The whole title-and-time block is the tap area (about 44px tall). */
+  .layer-title-link::after { content: ''; position: absolute; inset: -4px 0; }
+  .layer-title-text {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-decoration: underline;
+    text-decoration-color: var(--sun);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  .layer-title-link svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .layer-title-link:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; border-radius: 4px; }
+  .layer-actions .layer-text,
+  .layer-actions .layer-ask { white-space: nowrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moment-art { transition: none; }
+  .moment .moment-art { animation: none !important; }
+}

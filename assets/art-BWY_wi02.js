@@ -1,0 +1,15 @@
+import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{M as t,P as n,a as r,j as i,o as a}from"./blocks-oslxoYOI.js";function o(e){let n={code:`code`,h1:`h1`,h2:`h2`,li:`li`,p:`p`,strong:`strong`,ul:`ul`,...t(),...e.components};return(0,c.jsxs)(c.Fragment,{children:[(0,c.jsx)(r,{title:`Art direction/Principles`}),`
+`,(0,c.jsx)(n.h1,{id:`art-direction`,children:`Art direction`}),`
+`,(0,c.jsxs)(n.p,{children:[(0,c.jsx)(n.strong,{children:`Doorway and sun.`}),` The emblem is the idea: a door that stands open, and something bright behind it. Every picture stands in a doorway, and every section’s label starts with a small one.`]}),`
+`,(0,c.jsxs)(n.p,{children:[(0,c.jsx)(n.strong,{children:`Cut paper.`}),` Layered shapes with the grain in the artwork. Large, calm forms; a little unevenness in every edge. The page itself stays plain paper: no texture overlay, no gradient, no glass.`]}),`
+`,(0,c.jsxs)(n.p,{children:[(0,c.jsx)(n.strong,{children:`The hierarchy.`}),` One illustration carries a section. Small pieces (a star, rays, a leaf) sit at the edges, are hidden from assistive technology, and disappear where they would touch a word.`]}),`
+`,(0,c.jsxs)(n.p,{children:[(0,c.jsx)(n.strong,{children:`Variety is deliberate.`}),` A photograph on a table, a map sheet, an open landscape, a row of doorways: sections look different because they are different. Do not turn them into one card grid.`]}),`
+`,(0,c.jsxs)(n.p,{children:[(0,c.jsx)(n.strong,{children:`Two kinds of picture.`}),` Paper cut for the world of imagination, photography for things a family can hold.`]}),`
+`,(0,c.jsxs)(n.p,{children:[(0,c.jsx)(n.strong,{children:`The orb`}),` is Faraway’s voice in one object: a sun in layered petals. It is not a face, a mascot or a loading sign, and it never stands in for a character or a player.`]}),`
+`,(0,c.jsx)(n.h2,{id:`using-assets`,children:`Using assets`}),`
+`,(0,c.jsxs)(n.ul,{children:[`
+`,(0,c.jsx)(n.li,{children:`Existing artwork only, at its own ratio. No recolouring, stretching or cropping of faces and hands.`}),`
+`,(0,c.jsxs)(n.li,{children:[(0,c.jsx)(n.code,{children:`asset-manifest.json`}),` records the approved W01 to W09 media with checksums. Later illustrations (`,(0,c.jsx)(n.code,{children:`assets/world-page`}),`, `,(0,c.jsx)(n.code,{children:`assets/menu`}),`, `,(0,c.jsx)(n.code,{children:`assets/talk`}),`, `,(0,c.jsx)(n.code,{children:`assets/closing`}),`) are part of the reviewed preview; their rights and release approval are a separate question.`]}),`
+`,(0,c.jsx)(n.li,{children:`The prototype narrations are synthetic voices. They are for review, not released recordings.`}),`
+`,(0,c.jsx)(n.li,{children:`A material change to any of this goes to review first.`}),`
+`]})]})}function s(e={}){let{wrapper:n}={...t(),...e.components};return n?(0,c.jsx)(n,{...e,children:(0,c.jsx)(o,{...e})}):o(e)}var c;function l(){return(l=e((()=>{c=n(),i(),a()})))()}l();export{s as default};

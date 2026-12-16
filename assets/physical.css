@@ -1,0 +1,169 @@
+/* Refinement 05 / 05.1 — "Beyond the screen." Physical experiences showcase.
+   Straight after the blue Conversational World: digital interaction (cobalt) → creative
+   possibilities → real-world family play (warm paper).
+
+   The transition: the warm ground slides under the cobalt's hand-cut edge (.talk-edge-out), so the
+   blue reads as a sheet of paper lying on the table, with a soft cast shadow below its edge. The
+   talk section's height and markup are untouched; its edge only gains a stacking order (below).
+
+   05.1: three curated experiences, turned like pages (assets/physical.js). Each slide is ONE
+   experience: its editorial photograph, its Experience Card and its own download, which change
+   together. The card is the Personal Session's experience card (Refinement 03.3: `.moment.convo-card`,
+   anatomy from ready.css, paper surface from conversation.css), reused as is; `.beyond-card` only
+   places it on the photograph and adds the type line and the "Inside" line.
+   All type comes from type-system.css; edges from .wrap (48/32/18px, max 1376). */
+
+/* The cobalt edge lies on top of the warm ground that now runs beneath it. */
+.talk-world .talk-edge-out { position: relative; z-index: 1; pointer-events: none; }
+
+.beyond {
+  --beyond-ground: #efe4d1;
+  --edge-out: clamp(26px, 3.6vw, 58px);      /* as .talk-world, so the ground starts at the cut */
+  --edge-foot: clamp(16px, 2.2vw, 34px);
+  position: relative;
+  z-index: 0;
+  margin-top: calc(-1 * var(--edge-out));
+  padding: calc(var(--edge-out) + clamp(56px, 7.2vw, 112px)) 0 clamp(56px, 6.4vw, 104px);
+  background: var(--beyond-ground);
+}
+
+/* The cobalt sheet's shadow on the warm table: the same cut, a little lower, softly blurred. */
+.beyond-shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(var(--edge-out) + 14px);
+  fill: rgba(68, 48, 18, .16);
+  filter: blur(7px);
+  pointer-events: none;
+}
+
+/* The warm ground ends on a gentle cut of its own above the paper below. */
+.beyond-foot {
+  position: absolute;
+  left: 0;
+  bottom: calc(-1 * var(--edge-foot) + 1px);
+  width: 100%;
+  height: var(--edge-foot);
+  fill: var(--beyond-ground);
+  pointer-events: none;
+}
+
+.beyond-head { text-align: center; }
+.beyond-head h2 { max-width: none; }
+.beyond-head p { max-width: 44ch; margin: clamp(14px, 1.5vw, 20px) auto 0; color: var(--ink); }
+
+/* ---------- The stage: three experiences stacked in one place ----------
+   All slides share one grid cell, so the stage is always as tall as the tallest experience and
+   nothing below moves between them. Only the current one is shown; the others rest at opacity 0,
+   inert and aria-hidden. Photo and card fade as one. */
+.beyond-stage {
+  display: grid;
+  margin-top: clamp(36px, 4.6vw, 64px);
+  touch-action: pan-y;               /* horizontal swipes turn the page, vertical ones scroll */
+}
+.beyond-slide {
+  grid-area: 1 / 1;
+  position: relative;
+  opacity: 0;
+  transition: opacity .7s var(--ease-out);
+}
+.beyond-slide.is-current { opacity: 1; }
+
+/* The photograph: a print lying on the table. `.beyond-photo-inner` is a stable layer a scroll
+   parallax may move later without touching the carousel. */
+.beyond-photo {
+  position: relative;
+  margin: 0;
+  border-radius: clamp(10px, 1.1vw, 16px);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #d8c6a8;
+  box-shadow: 0 2px 3px rgba(68, 48, 18, .08), 0 34px 60px -38px rgba(68, 48, 18, .5);
+}
+.beyond-photo-inner { position: absolute; inset: 0; }
+.beyond-photo picture,
+.beyond-photo img { display: block; width: 100%; height: 100%; }
+.beyond-photo img { object-fit: cover; object-position: 50% 55%; }
+
+/* ---------- The Experience Card on the photograph ----------
+   Reused: .moment (column anatomy, stretched hit area of .moment-foot, hover on disc and label),
+   .moment-title / .moment-copy / .moment-foot / .moment-disc / .moment-label / .moment-meta,
+   and .convo-card (paper surface, 24px radius, padding). Added here: position, width, a warm
+   shadow for the table instead of the cobalt one, the type line and the "Inside" line. */
+.beyond-card {
+  position: absolute;
+  left: clamp(20px, 2.4vw, 40px);
+  bottom: clamp(20px, 2.4vw, 40px);
+  width: clamp(340px, 30vw, 412px);
+  padding: 22px 24px 18px;
+  box-shadow: 0 2px 4px rgba(68, 48, 18, .1), 0 26px 44px -26px rgba(68, 48, 18, .55);
+}
+/* No picture inside this card (the photograph is the picture), so it keeps the single column at
+   every width; ready.css turns .moment into a picture-beside-words grid below 1080px. */
+.moment.beyond-card { display: flex; }
+.beyond-type { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.beyond-type svg { width: 18px; height: 18px; flex: none; color: var(--blue); fill: var(--blue); }
+.beyond-card .moment-title { margin-top: 8px; }
+.beyond-card .moment-copy { margin-top: 8px; }
+.beyond-inside { margin-top: 12px; color: var(--muted); }
+.beyond-inside b { color: var(--ink); font-weight: var(--wght-ui); }
+.beyond-card .moment-foot { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-hairline); }
+
+/* ---------- Controls: the page's arrow disc in outline, and three dots ---------- */
+.beyond-controls { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 18px; }
+.beyond-controls[hidden] { display: none; }
+.beyond-carousel:focus-visible { outline: none; }
+.beyond-carousel:focus-visible .beyond-slide.is-current .beyond-photo { outline: 3px solid var(--focus-ring); outline-offset: 4px; }
+.beyond-arrow { --disc: 44px; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); cursor: pointer; }
+.beyond-arrow .moment-disc { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px rgba(16, 40, 61, .32); }
+.beyond-prev .moment-disc svg { transform: scaleX(-1); }
+.beyond-arrow:active .moment-disc { transform: scale(.92); }
+.beyond-arrow:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
+@media (hover: hover) {
+  .beyond-arrow:hover .moment-disc { background: var(--blue); color: #fff; box-shadow: none; }
+}
+.beyond-dots { display: flex; }
+.beyond-dots button { position: relative; width: 28px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.beyond-dots button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: rgba(16, 40, 61, .28);
+  transition: background-color .2s ease, transform .3s var(--ease-out);
+}
+.beyond-dots button[aria-current="true"]::before { background: var(--blue); transform: scale(1.35); }
+.beyond-dots button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -6px; border-radius: 12px; }
+@media (hover: hover) {
+  .beyond-dots button:hover::before { background: var(--ink); }
+}
+
+/* ---------- Tablet and phone: the card overlaps the photo's lower edge ---------- */
+@media (max-width: 900px) {
+  .beyond-slide { display: flex; flex-direction: column; }
+  .beyond-card {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    margin: -56px 16px 0;
+  }
+}
+@media (max-width: 720px) {
+  .beyond-stage { margin-top: 32px; }
+  .beyond-photo { aspect-ratio: 4 / 5; }
+  .beyond-photo img { object-position: 50% 50%; }
+  .beyond-card { margin: -48px 10px 0; padding: 18px 18px 14px; }
+  .beyond-controls { margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beyond-slide,
+  .beyond-dots button::before { transition: none; }
+}

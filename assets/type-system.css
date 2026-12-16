@@ -1,0 +1,161 @@
+/* Faraway type system.
+   The one source for font sizes, line heights, tracking and weights. Loaded last
+   (after refinement.css, logo.css and ready.css); the older type declarations in
+   index.html, refinement.css and ready.css were removed in favour of this file.
+
+   Faces (assets/fonts/fonts.css): Fraunces Variable — opsz 9–144 and wght; the shipped
+   subset has no SOFT/WONK. Inter Variable 4.001 — wght; features tnum, pnum, frac.
+
+   Fluid sizes run linearly from a 320px to a 1440px viewport, in rem so browser zoom
+   and the reader's font size still apply:
+     clamp(min, intercept + slope·vw, max), slope = (max − min) / 11.2 vw */
+
+/* The tokens (--step-*, --lh-*, --track-*, --wght-*, --font-*) live in ds/tokens.css. */
+
+/* ---------- Utilities (for new components) ---------- */
+
+.ts-display, .ts-h1, .ts-h2, .ts-h3, .ts-h4 { font-family: var(--font-display); font-weight: var(--wght-display); font-optical-sizing: auto; text-wrap: balance; }
+.ts-display { font-size: var(--step-display); line-height: var(--lh-display); letter-spacing: var(--track-display); }
+.ts-h1 { font-size: var(--step-h1); line-height: var(--lh-h1); letter-spacing: var(--track-h1); }
+.ts-h2 { font-size: var(--step-h2); line-height: var(--lh-h2); letter-spacing: var(--track-h2); }
+.ts-h3 { font-size: var(--step-h3); line-height: var(--lh-h3); letter-spacing: var(--track-h3); }
+.ts-h4 { font-size: var(--step-h4); line-height: var(--lh-h4); letter-spacing: var(--track-h4); }
+.ts-lede { font-size: var(--step-lede); line-height: var(--lh-lede); letter-spacing: var(--track-lede); text-wrap: pretty; }
+.ts-body { font-size: var(--step-body); line-height: var(--lh-body); text-wrap: pretty; }
+.ts-small { font-size: var(--step-small); line-height: var(--lh-small); letter-spacing: var(--track-small); }
+.ts-label { font-size: var(--step-label); line-height: var(--lh-label); letter-spacing: var(--track-label); font-weight: var(--wght-ui); text-transform: none; }
+.ts-num { font-variant-numeric: tabular-nums; }
+
+/* ---------- The page ---------- */
+
+body { font-family: var(--font-text); font-size: var(--step-body); line-height: var(--lh-body); }
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: var(--wght-display); font-optical-sizing: auto; text-wrap: balance; }
+h1 em, h2 em { font-style: italic; font-weight: var(--wght-display-em); }
+
+/* ---------- The sun marker ----------
+   One brush stroke under the phrase that carries a headline: the hero, the sub-page titles and
+   every landing section use this one rule, in em, so it scales with the type and cannot drift
+   apart. The mask gives it a round start at the left and a tapering tail at the right, the
+   direction motion.css draws it in. The phrase is inline-block: it moves to the next line as a
+   whole rather than carrying one stroke across two.
+   A ground that needs its own stroke sets --mark-* on its h2 (see "Section headings").
+   Sub-page titles keep their slimmer stroke (.pagehero, index.html). */
+h1 em, #route-home > section h2 em, #route-world h2 em, .menu-title em, .fw-headline em { position: relative; isolation: isolate; display: inline-block; }
+h1 em::after, #route-home > section h2 em::after, #route-world h2 em::after, .menu-title em::after, .fw-headline em::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -.1em;
+  right: -.1em;
+  bottom: var(--mark-y, .03em);
+  height: var(--mark-h, .47em);
+  border-radius: 0;
+  background: var(--mark-color, var(--sun));
+  transform: rotate(-2deg);
+  -webkit-mask: var(--marker-stroke) 0 0 / 100% 100% no-repeat;
+  mask: var(--marker-stroke) 0 0 / 100% 100% no-repeat;
+}
+
+/* h3 is the default for h3 and h4; card and tile titles step down to h4 below. */
+h3, h4 { font-size: var(--step-h3); line-height: var(--lh-h3); letter-spacing: var(--track-h3); }
+h2 { font-size: var(--step-h2); line-height: var(--lh-h2); letter-spacing: var(--track-h2); }
+h1, .closing h2 { font-size: var(--step-h1); line-height: var(--lh-h1); letter-spacing: var(--track-h1); }
+
+/* Display: the home hero only. Variant B: −0.02em, opsz automatic, line-height 1. */
+.hero.hero-cover h1 { font-size: var(--step-display); line-height: var(--lh-display); letter-spacing: var(--track-display); }
+/* Two-column hero: the copy column is only 45–48% of the viewport, and smaller optical sizes draw
+   wider letters. These caps keep "Growing up is / an adventure." on two lines (measured with
+   the real face at each width, 4px to spare); from ~1340px the display step applies unchanged. */
+@media (min-width: 721px) and (max-width: 900px) {
+  .hero.hero-cover h1 { font-size: calc(0.625rem + 5vw); }
+}
+@media (min-width: 901px) {
+  .hero.hero-cover h1 { font-size: min(var(--step-display), calc(7.2vw - 0.5625rem)); }
+}
+
+/* h4: every card, tile, step and list title. */
+.moment-title, .card h3, .situation h3, .ribbon h3, .cast-item h2, .session-item h3,
+.quick b, .chapter-button b {
+  font-family: var(--font-display);
+  font-size: var(--step-h4);
+  line-height: var(--lh-h4);
+  letter-spacing: var(--track-h4);
+  font-weight: var(--wght-display);
+}
+
+/* Lede: the hero description and every section intro. */
+.lede, .section-head > p { font-size: var(--step-lede); line-height: var(--lh-lede); letter-spacing: var(--track-lede); text-wrap: pretty; }
+
+/* The hero's quiet benefit line: body size in the UI weight. */
+.hero-benefit { font-size: var(--step-body); line-height: 1.4; font-weight: var(--wght-ui); }
+
+/* Reading copy: one size, one leading. */
+.feature-copy p, .card .body p, .situation p, .ribbon p, .cast-item p, .detail p, .faq p,
+.moment-copy, .ready-ask {
+  font-size: var(--step-body);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+/* Small: meta, notes, durations, footer. Nothing on the page goes below 14px. */
+.small, .note, .notice, .statusline, .review, .footer,
+.moment-ready, .moment-time, .ready-ask-note, .layer-time,
+.filterbar .pill, .session-item .btn {
+  font-size: var(--step-small);
+  line-height: var(--lh-small);
+  letter-spacing: var(--track-small);
+}
+.moment-time, .layer-time, .meet-time { font-variant-numeric: tabular-nums; }
+
+/* Label: tags, the how-it-works steps, the format tiles and the remaining eyebrows. Sentence case. */
+.tag, .ribbon .step, .eyebrow, .media-grid b {
+  font-size: var(--step-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--track-label);
+  font-weight: var(--wght-ui);
+  text-transform: none;
+}
+
+/* ---------- Section headings (landing page) ----------
+   The eyebrow orients, the marker focuses. Each eyebrow starts at a small cut-paper doorway, the
+   arch of the logo and the hero, in two papers that suit the ground it stands on. It is a
+   background on an empty pseudo-element, so assistive technology never meets it, and it runs
+   with the text, so it stays with the first line whether the label is centred or wraps. */
+#route-home > section .eyebrow {
+  margin-bottom: 14px;
+  color: var(--ink);
+  letter-spacing: .035em;
+  text-wrap: balance;
+}
+#route-home > .talk-world .eyebrow { color: var(--sun); }
+/* One doorway for the landing's sections and the application's pages. */
+#route-home > section .eyebrow::before,
+.app-route .eyebrow::before,
+.fw-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: .86em;
+  height: 1em;
+  margin-right: .6em;
+  vertical-align: -.13em;
+  background: var(--eyebrow-door) 50% 100% / contain no-repeat;
+}
+/* The label belongs to its headline: 14px in every section. Split columns add their own 16px gap. */
+#route-home > section .split > .copy > .eyebrow { margin-bottom: -2px; }
+
+/* On cobalt the headline is white, which a full marker would swallow (1.6:1). The same stroke,
+   slimmer, runs under the baseline instead; the letters that dip into it keep a thin cut of
+   cobalt around them. */
+#route-home > :is(.talk-world, .closing) h2 { --mark-h: .2em; --mark-y: -.16em; }
+#route-home > :is(.talk-world, .closing) h2 em {
+  text-shadow: .05em 0 var(--blue), -.05em 0 var(--blue), 0 .05em var(--blue), 0 -.05em var(--blue),
+    .035em .035em var(--blue), -.035em .035em var(--blue), .035em -.035em var(--blue), -.035em -.035em var(--blue);
+}
+/* The first question's rule ran through the headline's descenders, and now through its stroke. */
+#route-home > .faq h2 { margin-bottom: .4em; }
+
+/* UI voice: buttons, links, summaries and form labels in one weight. */
+.btn, .pill, .textlink, .back, .transcript summary, .faq summary, .library-panel label {
+  font-weight: var(--wght-ui);
+}

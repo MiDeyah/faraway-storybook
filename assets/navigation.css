@@ -1,0 +1,406 @@
+/* Refinement 04.1 — global navigation and the illustrated fullscreen menu.
+   Loaded last. The bar keeps the logo, the paper header and the reduced links, and restores
+   Ask Faraway as the permanent way into the one conversation (assets/conversation.js).
+   The menu is a contents page in the warm Paper World: "What would you like to do?" and five equal
+   answers (04.3: Enjoy something now, Explore our world, Discover the Atlas of Play, Create
+   something, Visit My Faraway), built from the #ready moment anatomy: a paper-cut doorway, a
+   Fraunces title and one short line. Each answer is one entry: its title carries the link
+   (Create: the conversation's button), stretched over the whole entry. 04.6: every entry ends its
+   title with the same small arrow; hover and focus lift the doorway and draw the title's stroke.
+   Hover and current states share one mark everywhere: a sun-yellow crayon stroke under the words. */
+
+
+/* ---------- The crayon stroke (hover and current) ---------- */
+
+.nav-primary a { position: relative; }
+.nav-primary a::after {
+  content: '';
+  position: absolute;
+  left: var(--line-inset, 0px);
+  right: var(--line-inset, 0px);
+  bottom: var(--line-drop, -7px);
+  height: 8px;
+  background: var(--organic-line) no-repeat 0 0 / 100% 100%;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path .4s var(--ease-out);
+  pointer-events: none;
+}
+.nav-primary a:hover::after,
+.nav-primary a[aria-current=page]::after,
+.nav-primary a[aria-current=location]::after { clip-path: inset(0 0 0 0); }
+
+/* ---------- Bar ---------- */
+
+/* html has scroll-padding-top: var(--header-h) for anchors, which made the browser treat the
+   sticky bar's own controls as hidden: focusing one (Tab, or focus returning to the menu button)
+   scrolled the page about half a screen. The bar's controls cancel that padding. */
+.site-nav a,
+.site-nav button { scroll-margin-top: calc(-1 * var(--header-h)); }
+
+.nav-primary a { --line-inset: 16px; --line-drop: 6px; }
+.nav-primary a:hover { background: transparent; }
+.nav-primary a[aria-current=page] { text-decoration: none; }
+
+/* Ask Faraway: cobalt pill, sun-yellow spark (the conversation's icon everywhere on the page). */
+.nav-ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-left: 10px;
+  padding: 0 20px 0 15px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--blue);
+  color: #fff;
+  font: var(--wght-ui) 15px/1 var(--font-text);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .2s ease, transform .15s ease;
+}
+.nav-ask-icon { display: grid; place-items: center; }
+.nav-ask-icon svg { width: 18px; height: 18px; fill: var(--sun); transition: transform .3s var(--ease-out); }
+.nav-ask:hover { background: var(--action-hover); }
+.nav-ask:hover .nav-ask-icon svg { transform: scale(1.08) rotate(-8deg); }
+.nav-ask:active { transform: scale(.98); }
+.nav-ask:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+
+/* Open: the bar keeps the logo, Ask Faraway and the close action; the two links wait. */
+.header.site-header.menu-open {
+  background: var(--paper);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.nav-primary { transition: opacity .2s ease, visibility 0s; }
+/* Refinement 04.4: the four anchors need about 940px beside the logo, Ask Faraway and the menu
+   button. At 1101px and up 90px or more of paper stays between the logo and the first anchor;
+   narrower, the bar keeps only logo, Ask Faraway and menu (the menu stays the product map). */
+@media (max-width: 1100px) { .nav-primary { display: none; } }
+/* "Our World" carries almost no top padding (it follows on from the Atlas), so an anchor would set
+   its eyebrow 14px under the bar; it lands with the same breathing room as the other sections. */
+#our-world { scroll-margin-top: clamp(40px, 6vh, 72px); }
+.site-header.menu-open .nav-primary { opacity: 0; visibility: hidden; transition: opacity .15s ease, visibility 0s linear .15s; }
+.menu-toggle[aria-expanded=true] { background: rgba(16, 40, 61, .07); }
+
+/* ---------- The contents page ---------- */
+
+html.menu-locked { overflow: hidden; }
+
+.menu-panel {
+  position: fixed;
+  top: calc(var(--header-h) + 1px);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .2s ease, visibility 0s linear .2s;
+}
+.menu-panel.open,
+.menu-panel.leaving {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .3s var(--ease-out), visibility 0s;
+}
+/* Handing over to the conversation: the page stays put under the growing room, then goes. */
+.menu-panel.leaving { pointer-events: none; }
+
+/* 04.3: headline and entries are one group, centred in the space under the bar with the free
+   space shared evenly above and below. When the group is taller than the screen, min-height lets
+   it grow and the panel scrolls; nothing is clipped. */
+.menu-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  padding: clamp(28px, 5vh, 56px) 0 calc(clamp(28px, 5vh, 56px) + env(safe-area-inset-bottom, 0px));
+}
+
+/* 04.6: the question is centred over the five doorways; "to do?" carries the shared sun stroke
+   (type-system.css). Its small edge pieces sit to either side of it (.menu-edge-head). */
+.menu-head { position: relative; width: fit-content; max-width: 100%; margin: 0 auto clamp(24px, 4.6vh, 52px); }
+.menu-title {
+  max-width: none;
+  margin: 0;
+  text-align: center;
+  font-size: var(--step-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--track-h2);
+}
+.menu-title:focus { outline: none; }
+
+/* Five equal ways in. Subgrid rows keep doorways, titles and lines on shared lines. */
+.ways {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(3, auto);
+  column-gap: clamp(20px, 2.4vw, 40px);
+  row-gap: 0;
+}
+.way {
+  position: relative;
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  align-content: start;
+  min-width: 0;
+}
+
+/* The doorway: the same arch as the moments, a little shorter on low screens so the group fits. */
+.way-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.02;
+  max-height: max(200px, calc(100svh - var(--header-h) - 420px));
+  overflow: hidden;
+  border-radius: var(--radius-doorway);
+  background: var(--sand);
+  isolation: isolate;
+}
+
+.way-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  transform-origin: 50% 100%;
+  transition: transform .6s var(--ease-out);
+  user-select: none;
+}
+/* Refinement 04.2/04.3: five chapters of one book, each carrying the hero's own grain (no overlay). */
+.way[data-way=today] .way-art { --focus: 50% 40%; }
+.way[data-way=world] .way-window { background: var(--mint); }
+.way[data-way=world] .way-art { --focus: 50% 45%; }
+.way[data-way=atlas] .way-window { background: var(--lilac); }
+.way[data-way=atlas] .way-art { --focus: 50% 35%; }
+.way[data-way=create] .way-window { background: var(--blue); }
+.way[data-way=create] .way-art { --focus: 50% 50%; }
+.way[data-way=my] .way-window { background: var(--peach); }
+.way[data-way=my] .way-art { --focus: 50% 50%; }
+
+.way-title {
+  margin-top: clamp(14px, 1.4vw, 20px);
+  /* Five columns: the h4 step keeps the longest answer ("Discover the Atlas of Play") to two lines. */
+  font-size: var(--step-h4);
+  line-height: var(--lh-h4);
+}
+/* The lines run the full width of their column (the doorway's width): `pretty` only keeps a last
+   word from standing alone, where `balance` shortened every line. Titles stay balanced: two lines
+   at most, and a filled first line would strand a word ("Explore our / world"). */
+.way-copy { margin-top: 6px; color: var(--ink); text-wrap: pretty; }
+.way-title { text-wrap: balance; }
+/* 04.6: one compact arrow on every entry, always shown, at the end of the title's last line; the
+   whole entry is the link. Hover and keyboard focus lift the doorway, draw the sun stroke under the
+   title and nudge the arrow forward; neighbours stay as they are. */
+.way-line { width: fit-content; }
+.way-text {
+  padding-bottom: 3px;
+  background: var(--organic-line) no-repeat 0 100% / 0% 7px;
+  transition: background-size .45s var(--ease-out);
+}
+.way-arrow {
+  display: inline-block;
+  width: .74em;
+  height: .74em;
+  margin-left: .22em;
+  vertical-align: -.04em;
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .35s var(--ease-out);
+}
+.way-window { transition: transform .45s var(--ease-out), box-shadow .45s var(--ease-out); }
+.way:is(:has(.way-go:focus-visible), :has(.way-go[aria-current=page])) .way-text { background-size: 100% 7px; }
+.way:has(.way-go:focus-visible) .way-window { transform: translateY(-5px); box-shadow: 0 18px 26px -20px rgba(16, 40, 61, .5); }
+.way:has(.way-go:focus-visible) .way-art { transform: scale(1.03); }
+.way:has(.way-go:focus-visible) .way-arrow { transform: translateX(4px); }
+@media (hover: hover) {
+  .way:has(.way-go:hover) .way-text { background-size: 100% 7px; }
+  .way:has(.way-go:hover) .way-window { transform: translateY(-5px); box-shadow: 0 18px 26px -20px rgba(16, 40, 61, .5); }
+  .way:has(.way-go:hover) .way-arrow { transform: translateX(4px); }
+}
+/* A press settles the doorway back for an instant: the step through it. */
+.way:has(.way-go:active) .way-window { transform: translateY(-2px) scale(.985); transition-duration: .12s; }
+
+/* Every title sits on two lines, broken where the words part naturally ("Enjoy / something now",
+   "Discover the / Atlas of Play"): the five columns read as one even row, and on phones no title
+   breaks in an odd place ("Visit My / Faraway"). Tablets (721-900px) keep one line: every title
+   fits beside its picture there. */
+.way-line { display: block; }
+@media (min-width: 721px) and (max-width: 900px) {
+  .way-line { display: inline; }
+}
+/* From 1101px the longest line ("something now", 180px in a 186px column) always fits, so a line
+   never wraps. Below that it would overflow at the approved size, so "something now" may wrap. */
+@media (min-width: 1101px) {
+  .way-line { white-space: nowrap; }
+}
+
+/* One entry per way. The title's link (or Create's button) is stretched over picture, title and
+   line, so the whole way answers the pointer without nesting anything interactive. */
+.way-go {
+  position: static;
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.way-go::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+/* Keyboard focus rings the whole entry, in the doorway's own arch, drawn by a grid item. */
+.way-go:focus-visible { outline: none; }
+/* Explicit cells, so the ring's grid item never pushes the entry's own parts aside. */
+.way-window { grid-area: 1 / 1; }
+.way-title { grid-area: 2 / 1; }
+.way-copy { grid-area: 3 / 1; }
+.way::before {
+  content: '';
+  grid-column: 1 / -1;
+  grid-row: 1 / 4;
+  z-index: 4;
+  border-radius: 999px 999px 14px 14px;
+  pointer-events: none;
+}
+.way:has(.way-go:focus-visible)::before { outline: 3px solid var(--focus-ring); outline-offset: 8px; }
+@supports not selector(:has(*)) {
+  .way-go:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 4px; border-radius: 6px; }
+}
+
+@media (hover: hover) {
+  .way:has(.way-go:hover) .way-art { transform: scale(1.03); }
+}
+/* The product bar keeps the menu's paper while it is open (app.css lightens it on product routes). */
+html.app-mode .header.site-header.menu-open { background: var(--paper); }
+
+/* ---------- Opening: one calm settle, never on the way out ----------
+   04.6: the question first, then the five doorways 40ms apart (160ms in all), each rising 14px as it
+   fades in; the edge pieces follow, slower. Everything is usable at once: no delay holds a pointer
+   or a key back. Closing is the panel's own short fade. */
+@media (prefers-reduced-motion: no-preference) {
+  .menu-head,
+  .way,
+  .menu-edge {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0s linear .2s, transform 0s linear .2s;
+  }
+  .menu-edge { transform: none; }
+  .menu-panel:is(.open, .leaving) :is(.menu-head, .way, .menu-edge) {
+    opacity: 1;
+    transform: none;
+    transition: opacity .45s var(--ease-out) var(--settle, 0ms), transform .6s var(--ease-out) var(--settle, 0ms);
+  }
+  .menu-panel:is(.open, .leaving) .menu-edge { transition: opacity .9s ease var(--settle-edge, 220ms); }
+  .way:nth-child(1) { --settle: 40ms; }
+  .way:nth-child(2) { --settle: 80ms; }
+  .way:nth-child(3) { --settle: 120ms; }
+  .way:nth-child(4) { --settle: 160ms; }
+  .way:nth-child(5) { --settle: 200ms; }
+}
+
+/* ---------- The edge of the world ----------
+   04.6: a few pieces of the hero's own paper (assets/menu/edge-*: crops of reference-hero-img with
+   its grain, and the paper star) around the outside: a dotted path and a star left of the question,
+   rays and a star to its right, foliage rising from the two lower corners. Decoration only: hidden
+   from assistive technology, never clickable, never under a word or a control. app.js sizes the
+   foliage to the room the composition leaves (or hides it) whenever the menu opens or resizes. */
+.menu-edge, .menu-edge img { pointer-events: none; user-select: none; }
+.menu-edge-head img { position: absolute; display: block; height: auto; max-width: none; }
+.edge-path { right: calc(100% + clamp(20px, 3vw, 56px)); top: -22%; width: clamp(96px, 9vw, 150px); }
+.edge-star { width: clamp(14px, 1.2vw, 20px); }
+.edge-star-a { right: calc(100% + clamp(10px, 1.4vw, 24px)); bottom: -4%; }
+.edge-rays { left: calc(100% + clamp(20px, 3vw, 48px)); top: -22%; width: clamp(54px, 5vw, 84px); }
+.edge-star-b { left: calc(100% + clamp(96px, 9vw, 150px)); top: 46%; width: clamp(11px, .9vw, 15px); transform: rotate(14deg); }
+.menu-edge-foot { position: absolute; inset: auto 0 0; height: 0; }
+.edge-leaves { position: absolute; bottom: 0; display: block; width: auto; max-width: none; }
+.edge-leaves-left { left: 0; }
+.edge-leaves-right { right: 0; }
+.menu-edge img[hidden] { display: none; }
+/* Tablets and phones: the five rows fill the screen; no decoration. */
+@media (max-width: 900px) {
+  .menu-edge { display: none; }
+}
+
+/* ---------- Tablet: one column of rows, each doorway beside its words ---------- */
+
+@media (max-width: 900px) {
+  .ways { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 28px; }
+  .way {
+    grid-row: auto;
+    grid-template-columns: clamp(112px, 17vw, 168px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "win title"
+      "win copy";
+    column-gap: 24px;
+    align-items: start;
+  }
+  .way-window { grid-area: win; aspect-ratio: 1 / 1.12; max-height: none; }
+  .way-title { grid-area: title; margin-top: 6px; font-size: var(--step-h3); line-height: var(--lh-h3); }
+  .way-copy { grid-area: copy; }
+  .way::before { grid-row: 1 / -1; border-radius: var(--radius-note); }
+}
+
+/* ---------- Phones: one column of rows; the page scrolls inside the menu ---------- */
+
+@media (max-width: 720px) {
+  /* Logo, Ask Faraway and the menu button share 339px at 375: 143 + 6 + 132 + 6 + 44. */
+  .nav.site-nav { gap: 6px; }
+  .nav-ask { gap: 6px; margin-left: 0; padding: 0 13px 0 10px; font-size: 14px; }
+  .nav-ask-icon svg { width: 16px; height: 16px; }
+  .menu-toggle { margin-left: 0; }
+  .ways { gap: 26px; }
+  .way { grid-template-columns: clamp(96px, 29vw, 124px) minmax(0, 1fr); column-gap: 16px; }
+  .way-title { margin-top: 4px; }
+  .way-copy { margin-top: 4px; }
+  .way:has(.way-go:focus-visible)::before { outline-offset: 6px; }
+}
+
+/* The narrowest phones keep the action, in one word; it is still named "Ask Faraway". */
+@media (max-width: 370px) {
+  .nav-ask { padding: 0 13px 0 10px; }
+  .nav-ask-more {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel,
+  .menu-panel.open { transition-duration: .12s; }
+  .nav-ask, .nav-ask-icon svg, .way-art,
+  .nav-primary a::after { transition: none; }
+  /* No lift, nudge or drawing: the stroke simply shows. */
+  .way-text, .way-arrow, .way-window { transition: none; }
+  .way:has(.way-go:focus-visible) .way-window, .way:has(.way-go:active) .way-window { transform: none; }
+  .way .way-arrow { transform: none !important; }
+  .way .way-window { transform: none !important; }
+  .way .way-art { transform: none !important; }
+}
